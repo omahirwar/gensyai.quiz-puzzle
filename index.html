@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
-  <title>Gensyn Pioneer Portal — Quiz & Riddles</title>
+  <title>Gensyn Pioneer Portal — Bilingual Quiz & Riddles</title>
 
   <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -13,7 +13,6 @@
   <style>
     :root{
       --bg1:#030712;
-      --bg2:#0b1220;
       --glass:rgba(255,255,255,0.06);
       --border:rgba(255,255,255,0.12);
       --text:#e6edf7;
@@ -21,8 +20,6 @@
       --accent:#22c55e;
       --accent2:#60a5fa;
       --accent3:#f59e0b;
-      --danger:#ef4444;
-      --dark:#0f172a;
     }
     *{box-sizing:border-box}
     html,body{height:100%}
@@ -36,22 +33,17 @@
       overflow-x:hidden;
     }
 
-    /* Futuristic floating shapes */
+    /* Ambient shapes */
     .shape{position:fixed; border-radius:50%; filter:blur(40px); opacity:.18; z-index:-1}
     .shape.a{width:300px;height:300px;left:-80px;top:-60px;background:linear-gradient(135deg,var(--accent),var(--accent2));animation:float 12s ease-in-out infinite}
     .shape.b{width:420px;height:420px;right:-120px;bottom:-120px;background:linear-gradient(135deg,var(--accent2),var(--accent3));animation:float 16s ease-in-out infinite reverse}
     @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-40px)}}
 
-    header{
-      padding:56px 20px 24px; text-align:center;
-    }
+    header{padding:56px 20px 24px; text-align:center}
     .brand{
-      font-family:'Orbitron', sans-serif;
-      font-size:44px;
-      line-height:1.05;
+      font-family:'Orbitron', sans-serif; font-size:44px; line-height:1.05;
       background:linear-gradient(90deg,var(--accent2),var(--accent),var(--accent3));
-      -webkit-background-clip:text;
-      -webkit-text-fill-color:transparent;
+      -webkit-background-clip:text; -webkit-text-fill-color:transparent;
       text-shadow:0 0 18px rgba(96,165,250,.25);
       animation:glow 3.6s ease-in-out infinite alternate;
     }
@@ -103,7 +95,8 @@
     .timer{font-variant-numeric:tabular-nums; font-weight:700}
 
     .title{font-weight:700; letter-spacing:.3px}
-    .qtext{font-size:20px; line-height:1.5; margin-bottom:12px}
+    .qtext{font-size:20px; line-height:1.5; margin-bottom:8px}
+    .hindi{color:#9fb3c8; font-size:14px; margin-bottom:12px}
 
     .opt{
       display:flex; gap:10px; padding:12px; border-radius:14px; border:1px solid rgba(255,255,255,.12);
@@ -123,7 +116,7 @@
     }
 
     .small{font-size:12px; color:var(--muted)}
-    input, textarea{
+    input{
       border-radius:12px; border:1px solid rgba(255,255,255,.14); background:#09121e; color:#cfe1f7;
       padding:10px; outline:none;
     }
@@ -140,13 +133,12 @@
   </style>
 </head>
 <body>
-  <!-- Ambient shapes -->
   <div class="shape a"></div>
   <div class="shape b"></div>
 
   <header>
     <div class="brand">Gensyn Pioneer Portal</div>
-    <div class="subtitle">Quiz • Riddles • Leaderboard • Daily Challenge — Premium 3D vibes</div>
+    <div class="subtitle">Quiz • Riddles • Leaderboard • Daily Challenge — Bilingual, Premium 3D vibes</div>
   </header>
 
   <div class="container grid">
@@ -179,6 +171,7 @@
       <div id="question-block">
         <div class="badge">Pioneer Path • Earn recognition, not just points</div>
         <p class="qtext" id="qtext">Loading…</p>
+        <p class="hindi" id="qtext-hi"></p>
         <div id="options"></div>
         <div id="explain" class="small"></div>
       </div>
@@ -215,14 +208,15 @@
   </div>
 
   <footer>
-    Built for pioneers • Premium design • Ready to deploy
+    Built for pioneers • Bilingual UX • Ready to deploy
   </footer>
 
   <script>
-    // ===== Question banks =====
+    // ===== Question banks (English + Hindi) =====
     const quizBank = [
       {
         q: "What is Gensyn’s core mission?",
+        hi: "Gensyn का मुख्य उद्देश्य क्या है?",
         options: [
           "Retail trading platform",
           "Open marketplace for distributed AI compute",
@@ -234,24 +228,28 @@
       },
       {
         q: "Which combination best describes Gensyn’s model?",
+        hi: "कौन सा संयोजन Gensyn के मॉडल को सबसे अच्छा दर्शाता है?",
         options: ["DeFi + NFTs","DePIN + AI","GameFi + VR","SocialFi + DAOs"],
         answer: 1,
         explain: "Distributed physical infrastructure (compute) × AI workloads."
       },
       {
         q: "Who usually receives Navigator/Rover roles?",
+        hi: "Navigator/Rover भूमिकाएँ आमतौर पर किसे मिलती हैं?",
         options: ["Silent observers","Active culture builders, meme makers, helpers","Only developers","Only investors"],
         answer: 1,
         explain: "Community stewards who build culture and guide others."
       },
       {
         q: "Which activity usually signals the BLOCK role?",
+        hi: "कौन सी गतिविधि आम तौर पर BLOCK भूमिका का संकेत देती है?",
         options: ["Posting memes only","Deploying a node/BlockAssist to provide compute","Hosting Twitter Spaces","Minting NFTs"],
         answer: 1,
         explain: "BLOCK implies infra contribution via nodes/compute."
       },
       {
         q: "What is the strongest signal for airdrop eligibility?",
+        hi: "एयरड्रॉप पात्रता का सबसे मजबूत संकेत क्या है?",
         options: [
           "Random retweets",
           "Consistent testnet participation + roles + helpful contributions",
@@ -263,6 +261,7 @@
       },
       {
         q: "What is a strategic role of memes in Gensyn?",
+        hi: "Gensyn में मीम्स की रणनीतिक भूमिका क्या है?",
         options: [
           "Just for jokes",
           "Onboarding, narrative shaping, energy compounding",
@@ -274,24 +273,28 @@
       },
       {
         q: "What matters most for compute contributors?",
+        hi: "Compute योगदानकर्ताओं के लिए सबसे महत्वपूर्ण क्या है?",
         options: ["Hardware specs, uptime, reliability proofs","Follower count","Wallet age","Test scores"],
         answer: 0,
         explain: "Infra participation requires verifiable service quality."
       },
       {
         q: "What is the primary benefit of community knowledge hubs?",
+        hi: "Community knowledge hubs का मुख्य लाभ क्या है?",
         options: ["Gatekeeping","Plug-and-play guidance & consistency","Hiding alpha","Long PDFs only"],
         answer: 1,
         explain: "Fast onboarding, reproducible contributions, shared memory."
       },
       {
         q: "What does the Pioneer badge symbolize?",
+        hi: "Pioneer बैज क्या दर्शाता है?",
         options: ["Noise","Signal — originality, fairness, utility","Hype only","Luck"],
         answer: 1,
         explain: "Being the signal, not the echo."
       },
       {
         q: "Which is best for growing recognition in the community?",
+        hi: "समुदाय में पहचान बढ़ाने के लिए सबसे अच्छा क्या है?",
         options: ["Posting only price predictions","Helping others with clear guides and tools","Refusing to collaborate","Spamming unrelated content"],
         answer: 1,
         explain: "Useful contributions build trust and visibility."
@@ -301,36 +304,40 @@
     const riddleBank = [
       {
         q: "I’m not a data center, not just a PC. Yet I power AI when I join the network. Who am I?",
+        hi: "मैं न डेटा सेंटर हूँ, न केवल पीसी। फिर भी जब मैं नेटवर्क से जुड़ता हूँ तो AI को शक्ति देता हूँ। मैं कौन हूँ?",
         answer: "compute",
         hint: "DePIN × workload",
         explain: "A distributed compute node/contributor."
       },
       {
         q: "I spread culture with memes, guides, and support. I earn a role, my name grows. Who am I?",
+        hi: "मैं मीम्स, गाइड्स और सपोर्ट से संस्कृति फैलाता हूँ। मुझे भूमिका मिलती है, मेरी पहचान बढ़ती है। मैं कौन हूँ?",
         answer: "pioneer",
         hint: "Recognition system",
         explain: "Pioneer roles recognizing consistent contribution."
       },
       {
         q: "I start with a form, grow with tests. A token dream, proof of effort. What am I?",
+        hi: "मैं फॉर्म से शुरू होता हूँ, टेस्ट से बढ़ता हूँ। टोकन का सपना, मेहनत का प्रमाण। मैं क्या हूँ?",
         answer: "airdrop",
         hint: "Eligibility pathway",
         explain: "Early participation → potential rewards."
       },
       {
         q: "I’m not a bazaar, yet I act like one. I connect GPUs, I run AI. What concept am I?",
+        hi: "मैं बाज़ार नहीं हूँ, फिर भी वैसा ही काम करता हूँ। GPUs को जोड़ता हूँ, AI चलाता हूँ। मैं कौन सा विचार हूँ?",
         answer: "marketplace",
         hint: "Open protocol vibes",
         explain: "An open marketplace/protocol for AI compute."
       }
     ];
 
-    // Daily challenge: rotates by date
+    // Daily challenge (English + Hindi)
     const dailyRiddles = [
-      { q:"I verify work without trust, I pay for truth. Who am I?", answer:"proof", hint:"Verification", explain:"Think proof-of-work/proof systems." },
-      { q:"I reward signal over noise, contribution over hype. What am I?", answer:"pioneer", hint:"Role ethos", explain:"Pioneer spirit in community." },
-      { q:"I connect tasks to machines, I schedule the flow. What am I?", answer:"orchestrator", hint:"Work coordination", explain:"Orchestrating compute jobs." },
-      { q:"I am the trail left by actions, I make rewards fair. What am I?", answer:"attestation", hint:"Record & credibility", explain:"On-chain/off-chain attestations." }
+      { q:"I verify work without trust, I pay for truth. Who am I?", hi:"मैं बिना भरोसे काम की जाँच करता हूँ, मैं सत्य के लिए भुगतान करता हूँ। मैं कौन हूँ?", answer:"proof", hint:"Verification", explain:"Think proof-of-work/proof systems." },
+      { q:"I reward signal over noise, contribution over hype. What am I?", hi:"मैं शोर से ज्यादा संकेत, हाइप से ज्यादा योगदान को पुरस्कृत करता हूँ। मैं क्या हूँ?", answer:"pioneer", hint:"Role ethos", explain:"Pioneer spirit in community." },
+      { q:"I connect tasks to machines, I schedule the flow. What am I?", hi:"मैं कार्यों को मशीनों से जोड़ता हूँ, प्रवाह को शेड्यूल करता हूँ। मैं क्या हूँ?", answer:"orchestrator", hint:"Work coordination", explain:"Orchestrating compute jobs." },
+      { q:"I am the trail left by actions, I make rewards fair. What am I?", hi:"मैं कार्यों से छोड़ी गई निशानी हूँ, मैं इनाम को निष्पक्ष बनाता हूँ। मैं क्या हूँ?", answer:"attestation", hint:"Record & credibility", explain:"On/off-chain attestations." }
     ];
     function getDailyRiddle(){
       const dayIndex = Math.floor(Date.now()/(1000*60*60*24)) % dailyRiddles.length;
@@ -354,6 +361,7 @@
       qnum: document.getElementById('qnum'),
       qtotal: document.getElementById('qtotal'),
       qtext: document.getElementById('qtext'),
+      qtextHi: document.getElementById('qtext-hi'),
       options: document.getElementById('options'),
       explain: document.getElementById('explain'),
       score: document.getElementById('score'),
@@ -416,6 +424,7 @@
       const b = bank();
       if(idx >= b.length){
         refs.qtext.textContent = "All done! Switch mode or reset.";
+        refs.qtextHi.textContent = "";
         refs.options.innerHTML = "";
         refs.explain.textContent = "";
         updateHUD();
@@ -424,6 +433,7 @@
       }
       const item = b[idx];
       refs.qtext.textContent = item.q;
+      refs.qtextHi.textContent = item.hi || "";
       refs.explain.textContent = "";
       refs.options.innerHTML = "";
       answered = false;

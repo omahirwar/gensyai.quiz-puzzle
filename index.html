@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Gensyn Pioneer Portal — Quiz & Riddles</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg1:#030712;
+      --bg2:#0b1220;
+      --glass:rgba(255,255,255,0.06);
+      --border:rgba(255,255,255,0.12);
+      --text:#e6edf7;
+      --muted:#9fb3c8;
+      --accent:#22c55e;
+      --accent2:#60a5fa;
+      --accent3:#f59e0b;
+      --danger:#ef4444;
+      --dark:#0f172a;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      background:
+        radial-gradient(1200px 600px at 10% 0%, #0b1220 0%, #030712 60%) fixed,
+        linear-gradient(180deg, #020617 0%, #0b1220 100%) fixed;
+      color:var(--text);
+      font-family:'Poppins', system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+      overflow-x:hidden;
+    }
+
+    /* Futuristic floating shapes */
+    .shape{position:fixed; border-radius:50%; filter:blur(40px); opacity:.18; z-index:-1}
+    .shape.a{width:300px;height:300px;left:-80px;top:-60px;background:linear-gradient(135deg,var(--accent),var(--accent2));animation:float 12s ease-in-out infinite}
+    .shape.b{width:420px;height:420px;right:-120px;bottom:-120px;background:linear-gradient(135deg,var(--accent2),var(--accent3));animation:float 16s ease-in-out infinite reverse}
+    @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-40px)}}
+
+    header{
+      padding:56px 20px 24px; text-align:center;
+    }
+    .brand{
+      font-family:'Orbitron', sans-serif;
+      font-size:44px;
+      line-height:1.05;
+      background:linear-gradient(90deg,var(--accent2),var(--accent),var(--accent3));
+      -webkit-background-clip:text;
+      -webkit-text-fill-color:transparent;
+      text-shadow:0 0 18px rgba(96,165,250,.25);
+      animation:glow 3.6s ease-in-out infinite alternate;
+    }
+    @keyframes glow{
+      from{filter:drop-shadow(0 0 6px rgba(34,197,94,.35))}
+      to{filter:drop-shadow(0 0 16px rgba(96,165,250,.45))}
+    }
+    .subtitle{color:var(--muted); margin-top:8px}
+
+    .container{max-width:1080px; margin:18px auto 48px; padding:0 16px}
+    .grid{display:grid; grid-template-columns:1fr; gap:18px}
+    @media(min-width:980px){ .grid{grid-template-columns:2fr 1fr} }
+
+    .card{
+      border:1px solid var(--border);
+      background:var(--glass);
+      backdrop-filter:saturate(1.2) blur(12px);
+      border-radius:18px; padding:18px;
+      transform-style:preserve-3d;
+      transition:transform .6s ease, box-shadow .3s ease, border-color .3s ease;
+    }
+    .card:hover{
+      transform:perspective(900px) rotateY(7deg) rotateX(3deg) scale(1.01);
+      box-shadow:0 24px 60px rgba(0,0,0,.55), inset 0 0 0 1px rgba(255,255,255,.04);
+      border-color:rgba(255,255,255,.18);
+    }
+
+    .row{display:flex; gap:10px; flex-wrap:wrap; align-items:center}
+    .divider{height:1px; background:rgba(255,255,255,.1); margin:14px 0}
+
+    .btn{
+      padding:10px 14px; border-radius:12px; cursor:pointer; border:1px solid rgba(255,255,255,.14);
+      background:linear-gradient(135deg,#111827,#0b1220); color:var(--text); font-weight:600;
+      transition:all .2s ease;
+    }
+    .btn:hover{transform:translateY(-2px); border-color:rgba(255,255,255,.24)}
+    .btn.primary{border:none; background:linear-gradient(135deg,var(--accent),#16a34a); color:#05140a}
+    .btn.blue{border:none; background:linear-gradient(135deg,var(--accent2),#3b82f6); color:#061224}
+    .btn.gold{border:none; background:linear-gradient(135deg,#f59e0b,#f97316); color:#120a04}
+    .btn.ghost{background:transparent}
+
+    .tag{
+      display:inline-flex; align-items:center; gap:8px; padding:6px 10px; border-radius:999px;
+      border:1px solid rgba(255,255,255,.16); color:var(--muted); font-size:12px;
+      background:linear-gradient(135deg,rgba(96,165,250,.12),rgba(34,197,94,.12));
+    }
+
+    .stat{display:inline-flex; align-items:center; gap:6px; font-size:12px; color:var(--muted)}
+    .timer{font-variant-numeric:tabular-nums; font-weight:700}
+
+    .title{font-weight:700; letter-spacing:.3px}
+    .qtext{font-size:20px; line-height:1.5; margin-bottom:12px}
+
+    .opt{
+      display:flex; gap:10px; padding:12px; border-radius:14px; border:1px solid rgba(255,255,255,.12);
+      background:linear-gradient(135deg,#0b1220,#0f172a); cursor:pointer; transition:all .18s ease;
+    }
+    .opt:hover{transform:translateY(-2px); border-color:rgba(96,165,250,.35); background:linear-gradient(135deg,#0c1524,#0e1b2e)}
+    .opt.correct{border-color:rgba(34,197,94,.8); background:linear-gradient(135deg,#0e1a12,#122018)}
+    .opt.wrong{border-color:rgba(239,68,68,.8); background:linear-gradient(135deg,#1a0e0e,#220d0d)}
+    .opt .key{font-weight:700; color:var(--muted); min-width:22px}
+
+    .progress{height:10px; border-radius:999px; overflow:hidden; border:1px solid rgba(255,255,255,.12); background:#05101b}
+    .bar{height:100%; width:0%; background:linear-gradient(90deg,var(--accent),var(--accent2),var(--accent3))}
+
+    .badge{
+      display:inline-flex; align-items:center; gap:8px; font-size:12px; padding:6px 10px; border-radius:999px;
+      color:#b7f3c9; background:#0f1b14; border:1px solid rgba(255,255,255,.12);
+    }
+
+    .small{font-size:12px; color:var(--muted)}
+    input, textarea{
+      border-radius:12px; border:1px solid rgba(255,255,255,.14); background:#09121e; color:#cfe1f7;
+      padding:10px; outline:none;
+    }
+    input::placeholder{color:#7c93ad}
+
+    .leader{display:grid; gap:8px}
+    .leader .item{
+      display:flex; justify-content:space-between; align-items:center;
+      padding:8px 10px; border-radius:10px; border:1px solid rgba(255,255,255,.12); background:#0a1420;
+    }
+
+    footer{color:#8aa2bf; font-size:12px; text-align:center; padding:24px}
+    a{color:#9bd4ff; text-decoration:none}
+  </style>
+</head>
+<body>
+  <!-- Ambient shapes -->
+  <div class="shape a"></div>
+  <div class="shape b"></div>
+
+  <header>
+    <div class="brand">Gensyn Pioneer Portal</div>
+    <div class="subtitle">Quiz • Riddles • Leaderboard • Daily Challenge — Premium 3D vibes</div>
+  </header>
+
+  <div class="container grid">
+    <!-- LEFT: Game -->
+    <section class="card" id="left">
+      <div class="row" style="justify-content:space-between;">
+        <div class="row">
+          <span class="tag">Mode</span>
+          <button class="btn blue" id="btn-quiz">Quiz (MCQ)</button>
+          <button class="btn" id="btn-riddle">Riddles</button>
+          <button class="btn gold" id="btn-daily">Daily Challenge</button>
+        </div>
+        <div class="row">
+          <span class="stat"><strong>Q:</strong> <span id="qnum">1</span>/<span id="qtotal">10</span></span>
+          <span class="stat">Score: <strong id="score">0</strong></span>
+          <span class="stat timer">⏱ <span id="timer">00:00</span></span>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="row">
+        <button class="btn ghost" id="toggle-timer">Timer: Off</button>
+        <button class="btn" id="reset">Reset</button>
+        <button class="btn primary" id="next">Next</button>
+      </div>
+
+      <div class="divider"></div>
+
+      <div id="question-block">
+        <div class="badge">Pioneer Path • Earn recognition, not just points</div>
+        <p class="qtext" id="qtext">Loading…</p>
+        <div id="options"></div>
+        <div id="explain" class="small"></div>
+      </div>
+    </section>
+
+    <!-- RIGHT: Meta -->
+    <aside class="card" id="right">
+      <div class="title">Progress</div>
+      <div class="progress" style="margin-top:8px"><div class="bar" id="bar"></div></div>
+      <div class="row" style="gap:18px; margin-top:8px">
+        <div class="stat">Correct: <strong id="correct">0</strong></div>
+        <div class="stat">Wrong: <strong id="wrong">0</strong></div>
+        <div class="stat">Streak: <strong id="streak">0</strong></div>
+        <div class="stat">Mode: <strong id="mode-name">Quiz</strong></div>
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="title">Leaderboard (Local)</div>
+      <div class="leader" id="leader"></div>
+      <div class="row" style="margin-top:8px">
+        <input id="nick" placeholder="Enter display name" style="flex:1"/>
+        <button class="btn blue" id="save">Save score</button>
+      </div>
+
+      <div class="divider"></div>
+      <div class="small">
+        Share your score with the world.
+        <div style="margin-top:6px">
+          <a id="tweet" target="_blank" rel="noopener">Tweet score</a>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <footer>
+    Built for pioneers • Premium design • Ready to deploy
+  </footer>
+
+  <script>
+    // ===== Question banks =====
+    const quizBank = [
+      {
+        q: "What is Gensyn’s core mission?",
+        options: [
+          "Retail trading platform",
+          "Open marketplace for distributed AI compute",
+          "Only LLM fine-tuning tool",
+          "GPU rental for gaming tournaments"
+        ],
+        answer: 1,
+        explain: "Gensyn focuses on an open protocol/marketplace for distributed AI compute."
+      },
+      {
+        q: "Which combination best describes Gensyn’s model?",
+        options: ["DeFi + NFTs","DePIN + AI","GameFi + VR","SocialFi + DAOs"],
+        answer: 1,
+        explain: "Distributed physical infrastructure (compute) × AI workloads."
+      },
+      {
+        q: "Who usually receives Navigator/Rover roles?",
+        options: ["Silent observers","Active culture builders, meme makers, helpers","Only developers","Only investors"],
+        answer: 1,
+        explain: "Community stewards who build culture and guide others."
+      },
+      {
+        q: "Which activity usually signals the BLOCK role?",
+        options: ["Posting memes only","Deploying a node/BlockAssist to provide compute","Hosting Twitter Spaces","Minting NFTs"],
+        answer: 1,
+        explain: "BLOCK implies infra contribution via nodes/compute."
+      },
+      {
+        q: "What is the strongest signal for airdrop eligibility?",
+        options: [
+          "Random retweets",
+          "Consistent testnet participation + roles + helpful contributions",
+          "Sharing invite links only",
+          "One-time form fill without activity"
+        ],
+        answer: 1,
+        explain: "Quality, consistency, and verifiable participation matter most."
+      },
+      {
+        q: "What is a strategic role of memes in Gensyn?",
+        options: [
+          "Just for jokes",
+          "Onboarding, narrative shaping, energy compounding",
+          "Increasing spam",
+          "No role"
+        ],
+        answer: 1,
+        explain: "Memes accelerate recognition and onboarding."
+      },
+      {
+        q: "What matters most for compute contributors?",
+        options: ["Hardware specs, uptime, reliability proofs","Follower count","Wallet age","Test scores"],
+        answer: 0,
+        explain: "Infra participation requires verifiable service quality."
+      },
+      {
+        q: "What is the primary benefit of community knowledge hubs?",
+        options: ["Gatekeeping","Plug-and-play guidance & consistency","Hiding alpha","Long PDFs only"],
+        answer: 1,
+        explain: "Fast onboarding, reproducible contributions, shared memory."
+      },
+      {
+        q: "What does the Pioneer badge symbolize?",
+        options: ["Noise","Signal — originality, fairness, utility","Hype only","Luck"],
+        answer: 1,
+        explain: "Being the signal, not the echo."
+      },
+      {
+        q: "Which is best for growing recognition in the community?",
+        options: ["Posting only price predictions","Helping others with clear guides and tools","Refusing to collaborate","Spamming unrelated content"],
+        answer: 1,
+        explain: "Useful contributions build trust and visibility."
+      }
+    ];
+
+    const riddleBank = [
+      {
+        q: "I’m not a data center, not just a PC. Yet I power AI when I join the network. Who am I?",
+        answer: "compute",
+        hint: "DePIN × workload",
+        explain: "A distributed compute node/contributor."
+      },
+      {
+        q: "I spread culture with memes, guides, and support. I earn a role, my name grows. Who am I?",
+        answer: "pioneer",
+        hint: "Recognition system",
+        explain: "Pioneer roles recognizing consistent contribution."
+      },
+      {
+        q: "I start with a form, grow with tests. A token dream, proof of effort. What am I?",
+        answer: "airdrop",
+        hint: "Eligibility pathway",
+        explain: "Early participation → potential rewards."
+      },
+      {
+        q: "I’m not a bazaar, yet I act like one. I connect GPUs, I run AI. What concept am I?",
+        answer: "marketplace",
+        hint: "Open protocol vibes",
+        explain: "An open marketplace/protocol for AI compute."
+      }
+    ];
+
+    // Daily challenge: rotates by date
+    const dailyRiddles = [
+      { q:"I verify work without trust, I pay for truth. Who am I?", answer:"proof", hint:"Verification", explain:"Think proof-of-work/proof systems." },
+      { q:"I reward signal over noise, contribution over hype. What am I?", answer:"pioneer", hint:"Role ethos", explain:"Pioneer spirit in community." },
+      { q:"I connect tasks to machines, I schedule the flow. What am I?", answer:"orchestrator", hint:"Work coordination", explain:"Orchestrating compute jobs." },
+      { q:"I am the trail left by actions, I make rewards fair. What am I?", answer:"attestation", hint:"Record & credibility", explain:"On-chain/off-chain attestations." }
+    ];
+    function getDailyRiddle(){
+      const dayIndex = Math.floor(Date.now()/(1000*60*60*24)) % dailyRiddles.length;
+      return dailyRiddles[dayIndex];
+    }
+
+    // ===== State =====
+    let mode = 'quiz'; // quiz | riddle | daily
+    let idx = 0;
+    let score = 0;
+    let correct = 0;
+    let wrong = 0;
+    let streak = 0;
+    let answered = false;
+    let timerEnabled = false;
+    let sec = 0;
+    let tick = null;
+
+    // ===== Refs =====
+    const refs = {
+      qnum: document.getElementById('qnum'),
+      qtotal: document.getElementById('qtotal'),
+      qtext: document.getElementById('qtext'),
+      options: document.getElementById('options'),
+      explain: document.getElementById('explain'),
+      score: document.getElementById('score'),
+      correct: document.getElementById('correct'),
+      wrong: document.getElementById('wrong'),
+      streak: document.getElementById('streak'),
+      bar: document.getElementById('bar'),
+      timer: document.getElementById('timer'),
+      modeName: document.getElementById('mode-name'),
+      tweet: document.getElementById('tweet'),
+      leader: document.getElementById('leader'),
+      nick: document.getElementById('nick'),
+      btnQuiz: document.getElementById('btn-quiz'),
+      btnRiddle: document.getElementById('btn-riddle'),
+      btnDaily: document.getElementById('btn-daily'),
+      next: document.getElementById('next'),
+      reset: document.getElementById('reset'),
+      toggleTimer: document.getElementById('toggle-timer'),
+    };
+
+    // ===== Helpers =====
+    function fmtTime(s){
+      const m = Math.floor(s/60).toString().padStart(2,'0');
+      const ss = (s%60).toString().padStart(2,'0');
+      return `${m}:${ss}`;
+    }
+    function startTimer(){
+      if(tick) clearInterval(tick);
+      sec = 0; refs.timer.textContent = fmtTime(sec);
+      tick = setInterval(()=>{ sec++; refs.timer.textContent = fmtTime(sec); }, 1000);
+    }
+    function stopTimer(){ if(tick){ clearInterval(tick); tick = null; } }
+
+    function bank(){
+      if(mode==='quiz') return quizBank;
+      if(mode==='riddle') return riddleBank;
+      if(mode==='daily') return [ getDailyRiddle() ];
+      return quizBank;
+    }
+    function total(){ return bank().length; }
+    function progress(){
+      const pct = (idx/total())*100;
+      refs.bar.style.width = `${pct}%`;
+    }
+    function updateHUD(){
+      refs.qnum.textContent = Math.min(idx+1, total());
+      refs.qtotal.textContent = total();
+      refs.score.textContent = score;
+      refs.correct.textContent = correct;
+      refs.wrong.textContent = wrong;
+      refs.streak.textContent = streak;
+      refs.modeName.textContent = mode==='quiz' ? 'Quiz' : (mode==='riddle' ? 'Riddles' : 'Daily');
+      progress();
+      const text = `Gensyn Portal — Mode ${refs.modeName.textContent}, Score ${score}, Streak ${streak}`;
+      refs.tweet.setAttribute('href', 'https://twitter.com/intent/tweet?text=' + encodeURIComponent(text));
+    }
+
+    // ===== Render =====
+    function render(){
+      const b = bank();
+      if(idx >= b.length){
+        refs.qtext.textContent = "All done! Switch mode or reset.";
+        refs.options.innerHTML = "";
+        refs.explain.textContent = "";
+        updateHUD();
+        stopTimer();
+        return;
+      }
+      const item = b[idx];
+      refs.qtext.textContent = item.q;
+      refs.explain.textContent = "";
+      refs.options.innerHTML = "";
+      answered = false;
+
+      if(mode==='quiz'){
+        item.options.forEach((opt, i)=>{
+          const div = document.createElement('div');
+          div.className = 'opt';
+          div.innerHTML = `<span class="key">${String.fromCharCode(65+i)}.</span><span>${opt}</span>`;
+          div.addEventListener('click', ()=> selectQuiz(i));
+          refs.options.appendChild(div);
+        });
+      } else {
+        // Riddle/Daily input UI
+        const input = document.createElement('input');
+        input.placeholder = "Type your answer (lowercase)";
+        input.addEventListener('keydown', (e)=>{ if(e.key==='Enter') checkRiddle(input.value.trim().toLowerCase()); });
+        refs.options.appendChild(input);
+
+        const row = document.createElement('div');
+        row.className = 'row';
+        const btnCheck = document.createElement('button');
+        btnCheck.className = 'btn primary'; btnCheck.textContent = 'Check';
+        btnCheck.addEventListener('click', ()=> checkRiddle(input.value.trim().toLowerCase()));
+        const btnHint = document.createElement('button');
+        btnHint.className = 'btn ghost'; btnHint.textContent = 'Hint';
+        btnHint.addEventListener('click', ()=> { refs.explain.textContent = "Hint: " + (item.hint || "Think deeper."); });
+        row.appendChild(btnCheck); row.appendChild(btnHint);
+        refs.options.appendChild(row);
+      }
+
+      updateHUD();
+      if(timerEnabled) startTimer(); else stopTimer();
+    }
+
+    function selectQuiz(i){
+      if(answered) return;
+      answered = true;
+      stopTimer();
+      const item = bank()[idx];
+      const children = Array.from(refs.options.children);
+      children.forEach((c, k)=>{
+        c.classList.add(k===item.answer ? 'correct' : 'wrong');
+      });
+      if(i===item.answer){
+        const gain = 10 + Math.min(streak*2, 10);
+        score += gain; correct++; streak++;
+        refs.explain.textContent = `Correct! +${gain} • ${item.explain}`;
+      } else {
+        score = Math.max(0, score-3); wrong++; streak = 0;
+        refs.explain.textContent = `Wrong! -3 • ${item.explain}`;
+      }
+      updateHUD();
+    }
+
+    function checkRiddle(ans){
+      if(answered) return;
+      answered = true;
+      stopTimer();
+      const item = bank()[idx];
+      const ok = ans === item.answer;
+      if(ok){
+        const gain = 12 + Math.min(streak*3, 12);
+        score += gain; correct++; streak++;
+        refs.explain.textContent = `Bingo! +${gain} • ${item.explain}`;
+      } else {
+        score = Math.max(0, score-4); wrong++; streak = 0;
+        refs.explain.textContent = `Close! Correct answer: "${item.answer}" • ${item.explain}`;
+      }
+      updateHUD();
+    }
+
+    // ===== Leaderboard (local) =====
+    function loadBoard(){
+      const raw = localStorage.getItem('gensyn_board') || '[]';
+      try{ return JSON.parse(raw); }catch(e){ return []; }
+    }
+    function saveBoard(list){
+      localStorage.setItem('gensyn_board', JSON.stringify(list.slice(0, 50)));
+    }
+    function renderBoard(){
+      const list = loadBoard().sort((a,b)=> b.score - a.score);
+      refs.leader.innerHTML = '';
+      if(list.length===0){
+        const p = document.createElement('div');
+        p.className = 'small'; p.textContent = 'No scores yet — be the first pioneer.';
+        refs.leader.appendChild(p);
+        return;
+      }
+      list.slice(0,10).forEach((it, i)=>{
+        const d = document.createElement('div');
+        d.className = 'item';
+        const modeTag = it.mode.charAt(0).toUpperCase() + it.mode.slice(1);
+        d.innerHTML = `<span>#${i+1} • ${it.name} (${modeTag})</span><span>${it.score}</span>`;
+        refs.leader.appendChild(d);
+      });
+    }
+
+    // ===== Events =====
+    refs.btnQuiz.addEventListener('click', ()=>{
+      mode='quiz'; idx=0; score=0; correct=0; wrong=0; streak=0; render();
+    });
+    refs.btnRiddle.addEventListener('click', ()=>{
+      mode='riddle'; idx=0; score=0; correct=0; wrong=0; streak=0; render();
+    });
+    refs.btnDaily.addEventListener('click', ()=>{
+      mode='daily'; idx=0; score=0; correct=0; wrong=0; streak=0; render();
+    });
+    refs.next.addEventListener('click', ()=>{
+      if(idx < total()) idx++;
+      render();
+    });
+    refs.reset.addEventListener('click', ()=>{
+      idx=0; score=0; correct=0; wrong=0; streak=0; render();
+    });
+    refs.toggleTimer.addEventListener('click', (e)=>{
+      timerEnabled = !timerEnabled;
+      e.target.textContent = `Timer: ${timerEnabled ? 'On' : 'Off'}`;
+      if(timerEnabled) startTimer(); else stopTimer();
+    });
+    document.getElementById('save').addEventListener('click', ()=>{
+      const name = refs.nick.value.trim() || 'Anon Pioneer';
+      const list = loadBoard();
+      list.push({ name, score, mode, date: Date.now() });
+      saveBoard(list);
+      renderBoard();
+    });
+
+    // Init
+    render();
+    renderBoard();
+  </script>
+</body>
+</html>
